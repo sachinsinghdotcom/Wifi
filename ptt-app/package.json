@@ -1,0 +1,14 @@
+{
+  "name": "enderperl",
+  "version": "1.0.0",
+  "description": "WiFi-only local LAN chat — runs in Termux",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "termux": "bash start-termux.sh"
+  },
+  "dependencies": {
+    "express": "^4.22.2",
+    "ws": "^8.21.0"
+  }
+}

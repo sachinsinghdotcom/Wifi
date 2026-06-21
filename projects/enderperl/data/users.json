@@ -1,0 +1,34 @@
+{
+  "admin": {
+    "hash": "023c306e4b2a363e616906ef1f3075c78187c59e7e049e03631c15b25e847ad0811c5c9d114cb9e26489cf0fa67b5457b2ae227306edd2e8e94282caff06efbc",
+    "salt": "f670f15b739c795f8e4a28090b455b16",
+    "displayName": "admin",
+    "isAdmin": true,
+    "blocked": false,
+    "createdAt": 1781983068119
+  },
+  "sachin": {
+    "hash": "98012faf04601616d03852f2d378513e683434b4f30b5b3eab20945aa3155911f1ae437ec40a77deb40df10fcc2f42b37fe34cd7f0dccf0f368b74bf591d14fa",
+    "salt": "620e17323d81e22d1d889d44e3f82612",
+    "displayName": "Sachin",
+    "isAdmin": false,
+    "blocked": false,
+    "createdAt": 1781983092668
+  },
+  "test1": {
+    "hash": "67e3d8539a9a0ef3640b762b343dcf77b3883ee3909983a99086a0289b3421740c2d048dd3e26ea5a4dc6af1c652f0bce3a0e1c27df28a33e0d4d982d98f17b2",
+    "salt": "85b80e0a1429bd46ec7e40aa6fce5527",
+    "displayName": "Test1",
+    "isAdmin": false,
+    "blocked": false,
+    "createdAt": 1781983111744
+  },
+  "test2": {
+    "hash": "8eb6a8c2d8cfa87fc69a5a7e88aab8b1aca26bf8fbff339f076a57aaca0d26b20b784d400565672d973afa4112fc8a659a6aa4e7787f494e94de28ce02e5700e",
+    "salt": "ef8a6e6a795fb204a671e64d088d4de3",
+    "displayName": "Test2",
+    "isAdmin": false,
+    "blocked": false,
+    "createdAt": 1781983148078
+  }
+}

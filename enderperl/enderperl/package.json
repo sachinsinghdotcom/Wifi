@@ -1,0 +1,21 @@
+{
+  "name": "enderperl",
+  "version": "1.0.0",
+  "description": "Enderperl - Local ASRS / Dispatch comms app (chat + voice/video) - Designed by Sachin Singh",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "gen-cert": "node gen-cert.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  },
+  "devDependencies": {
+    "selfsigned": "^2.4.1"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "license": "MIT"
+}

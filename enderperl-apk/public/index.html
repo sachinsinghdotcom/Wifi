@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<title>Enderperl</title>
+<link rel="stylesheet" href="style.css" />
+
+<!-- PWA -->
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#6c5ce7" />
+<meta name="mobile-web-app-capable" content="yes" />
+
+<!-- iOS "Add to Home Screen" support -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Enderperl" />
+<link rel="apple-touch-icon" href="/icon-192.png" />
+<meta name="format-detection" content="telephone=no" />
+</head>
+<body>
+
+<!-- ============ LOGIN VIEW ============ -->
+<div id="loginView" class="view">
+  <div class="login-card">
+    <div class="brand">
+      <div class="brand-mark">E</div>
+      <h1>Enderperl</h1>
+    </div>
+    <p class="tagline">ASRS &amp; Dispatch Communication Terminal</p>
+
+    <form id="loginForm">
+      <label>Name
+        <input type="text" id="nameInput" autocomplete="name" placeholder="Your name" required />
+      </label>
+
+      <label>Department
+        <select id="deptInput" required>
+          <option value="" disabled selected>Select department</option>
+          <option value="ASRS">ASRS</option>
+          <option value="Dispatch">Dispatch</option>
+        </select>
+      </label>
+
+      <label>Server
+        <input type="text" id="serverDisplay" readonly placeholder="Auto-selected by department" />
+      </label>
+
+      <label>Password
+        <input type="password" id="passInput" autocomplete="current-password" placeholder="Password" required />
+      </label>
+
+      <button type="submit" id="loginBtn">Log In</button>
+      <p id="loginError" class="error-text"></p>
+      <p class="hint">First time using a name sets its password. Reusing the name later requires the same password.</p>
+    </form>
+  </div>
+  <div class="footer-credit">Designed by Sachin Singh</div>
+</div>
+
+<!-- ============ APP VIEW ============ -->
+<div id="appView" class="view hidden">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-mark small">E</div>
+      <div>
+        <div class="app-title">Enderperl</div>
+        <div id="serverBadge" class="server-badge">—</div>
+      </div>
+    </div>
+
+    <div class="topbar-mid">
+      <div id="connDot" class="status-dot offline"></div>
+      <span id="connText">Connecting…</span>
+      <span class="sep">|</span>
+      <span id="onlineCount">0 online</span>
+      <span class="sep">|</span>
+      <span id="adminStatus" class="admin-status">Admin: offline</span>
+    </div>
+
+    <div class="topbar-right">
+      <select id="deptSwitch" title="Switch department">
+        <option value="ASRS">ASRS (Server 1)</option>
+        <option value="Dispatch">Dispatch (Server 2)</option>
+      </select>
+      <span id="meLabel" class="me-label"></span>
+      <button id="logsBtn" class="ghost-btn hidden">📋 Logs</button>
+      <button id="adminPanelBtn" class="ghost-btn hidden">🛠️ Manage</button>
+      <button id="logoutBtn" class="ghost-btn">🚪 Log Out</button>
+      <button id="installBtn" class="ghost-btn hidden" title="Install as app">📲 Install App</button>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- Online users / presence -->
+    <section class="panel presence-panel">
+      <h2>Online <span id="presenceCount">(0)</span></h2>
+      <ul id="presenceList" class="presence-list"></ul>
+      <h2 class="offline-heading">Offline <span id="offlineCount">(0)</span></h2>
+      <ul id="offlineList" class="presence-list offline-list"></ul>
+    </section>
+
+    <!-- Voice -->
+    <section class="panel call-panel">
+      <h2>Voice <span id="txIndicator" class="tx-indicator"></span></h2>
+      <div class="voice-status-row">
+        <div class="voice-avatar" id="voiceAvatar">🎙️</div>
+        <div class="voice-info">
+          <div id="callStatus" class="call-status">Tap "Call" next to someone online to start a voice call.</div>
+          <div id="bandwidthReadout" class="bandwidth-readout hidden">— kb/s</div>
+          <div id="lanIndicator" class="lan-indicator hidden"></div>
+        </div>
+      </div>
+      <div class="call-controls">
+        <button id="endCallBtn" class="danger-btn hidden">End Call</button>
+      </div>
+      <p class="hint">Voice is live transmission only — nothing is recorded or stored.</p>
+    </section>
+
+    <!-- Chat -->
+    <section class="panel chat-panel">
+      <h2>Chat <span id="chatDeptLabel"></span></h2>
+      <div id="chatMessages" class="chat-messages"></div>
+      <form id="chatForm" class="chat-form">
+        <input type="text" id="chatInput" placeholder="Type a message…" autocomplete="off" maxlength="2000" />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <div class="footer-credit">Designed by Sachin Singh</div>
+</div>
+
+<!-- ============ ADMIN LOGS MODAL ============ -->
+<div id="logsModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>System Log (Admin Only)</h2>
+      <button id="closeLogsBtn" class="ghost-btn">Close</button>
+    </div>
+    <div id="logsTableWrap" class="logs-table-wrap">
+      <table id="logsTable">
+        <thead>
+          <tr><th>Time</th><th>Type</th><th>User</th><th>Dept</th><th>Details</th></tr>
+        </thead>
+        <tbody id="logsTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============ INCOMING CALL MODAL ============ -->
+<div id="incomingCallModal" class="modal hidden">
+  <div class="modal-card small">
+    <h2 id="incomingCallText">Incoming call</h2>
+    <div class="call-controls">
+      <button id="acceptCallBtn" class="primary-btn">Accept</button>
+      <button id="rejectCallBtn" class="danger-btn">Decline</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN MANAGE MODAL ============ -->
+<div id="adminPanelModal" class="modal hidden">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2>Manage (Admin Only)</h2>
+      <button id="closeAdminPanelBtn" class="ghost-btn">Close</button>
+    </div>
+
+    <div class="admin-section">
+      <h3>Live Network Load</h3>
+      <p id="totalBandwidthReadout" class="hint">No active calls right now.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Server Control</h3>
+      <div class="admin-clear-row">
+        <button id="restartServerBtn" class="ghost-btn">🔄 Restart Server</button>
+        <button id="stopServerBtn" class="danger-btn">⛔ Stop Server</button>
+      </div>
+      <p class="hint">Restart bounces the Node process and comes back on its own in a few seconds. Stop shuts it down for good until "npm start" is run manually on the host device.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Freeze Activity</h3>
+      <div class="admin-clear-row">
+        <button id="freezeChatBtn" class="ghost-btn">🧊 Freeze Chat</button>
+        <button id="freezeCallsBtn" class="ghost-btn">🧊 Freeze Calls</button>
+      </div>
+      <p class="hint">Pauses new chat messages and/or new call attempts for everyone. Existing history and in-progress calls are untouched.</p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Clear Chat History</h3>
+      <div class="admin-clear-row">
+        <label class="checkbox-label"><input type="checkbox" id="clearAsrsChk" value="ASRS" /> ASRS</label>
+        <label class="checkbox-label"><input type="checkbox" id="clearDispatchChk" value="Dispatch" /> Dispatch</label>
+        <button id="clearChatBtn" class="danger-btn">Clear Selected</button>
+      </div>
+      <p id="clearChatStatus" class="hint"></p>
+    </div>
+
+    <div class="admin-section">
+      <h3>Users</h3>
+      <div id="adminUsersTableWrap" class="logs-table-wrap">
+        <table id="adminUsersTable">
+          <thead>
+            <tr><th>User</th><th>Status</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="adminUsersTbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

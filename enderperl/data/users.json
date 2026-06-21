@@ -1,0 +1,18 @@
+{
+  "123": {
+    "hash": "d7c500d764d7ce662fd4275bbffc6f369db4659b3ba9af93f94542f10e15e5b9482a620c9fcf1db2541869d0f18527c36b8d60a7304a012265ee4448c49f809a",
+    "salt": "f9a6fb4ede0fd1deb4e56c5d69359406",
+    "displayName": "123",
+    "isAdmin": false,
+    "blocked": false,
+    "createdAt": 1782034812702
+  },
+  "admin": {
+    "hash": "13108b05583498fedf7f529965c14f36bf078fe5886a07acf77a2196dfd327f411395b9694d380a469ae07116c448440ec716f39379b8518c92038d3af4c1189",
+    "salt": "767fe4ed9015cda304aa39b7b7a7d624",
+    "displayName": "admin",
+    "isAdmin": true,
+    "blocked": false,
+    "createdAt": 1782034794434
+  }
+}

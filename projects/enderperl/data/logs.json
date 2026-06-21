@@ -1,0 +1,919 @@
+[
+  {
+    "timestamp": "2026-06-20T19:18:12.669Z",
+    "type": "USER_CREATED",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:18:12.669Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:18:12.820Z",
+    "type": "CONNECT",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": "socket 7flI0dXgiu_MbAijAAAD"
+  },
+  {
+    "timestamp": "2026-06-20T19:18:31.744Z",
+    "type": "USER_CREATED",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:18:31.745Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:18:31.865Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket Eft4bGW9Eflt4OtqAAAF"
+  },
+  {
+    "timestamp": "2026-06-20T19:19:08.078Z",
+    "type": "USER_CREATED",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:19:08.079Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:19:08.154Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket DI0LbouVZ7MdXb_TAAAJ"
+  },
+  {
+    "timestamp": "2026-06-20T19:19:30.212Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:19:31.729Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:19:31.744Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "video"
+  },
+  {
+    "timestamp": "2026-06-20T19:20:36.427Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:20:36.476Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:20:36.543Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket u_YWN-HQr5PPZ53eAAAL"
+  },
+  {
+    "timestamp": "2026-06-20T19:20:49.161Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:20:49.589Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:20:49.725Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket UNHrJq19AueMifH_AAAN"
+  },
+  {
+    "timestamp": "2026-06-20T19:20:54.679Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:20:56.006Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:20:56.023Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:21:11.658Z",
+    "type": "MESSAGE",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "Hi"
+  },
+  {
+    "timestamp": "2026-06-20T19:21:22.628Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:21:22.648Z",
+    "type": "LOGOUT",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:21:22.661Z",
+    "type": "DISCONNECT",
+    "username": "Sachin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:21:32.234Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "admin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:21:32.301Z",
+    "type": "CONNECT",
+    "username": "admin",
+    "department": "ASRS",
+    "details": "socket g9hZXYwno4iUITvjAAAP"
+  },
+  {
+    "timestamp": "2026-06-20T19:21:46.905Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:21:46.909Z",
+    "type": "USER_DISCONNECTED",
+    "username": "admin",
+    "department": "-",
+    "details": "target: Test1 (1 socket(s))"
+  },
+  {
+    "timestamp": "2026-06-20T19:21:47.027Z",
+    "type": "LOGOUT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:22:01.113Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:22:01.165Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket rONpfnvIZWX1JfgiAAAR"
+  },
+  {
+    "timestamp": "2026-06-20T19:22:11.873Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to admin"
+  },
+  {
+    "timestamp": "2026-06-20T19:22:13.871Z",
+    "type": "CALL_REJECT",
+    "username": "admin",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:22:13.877Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:24:04.676Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:25:47.102Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:25:47.175Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:25:47.261Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket DdmBcdwj-TmdSzT3AAAT"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:11.247Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:26:13.804Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:26:13.903Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket nTONGjORLLkYpl5IAAAV"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:28.858Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket 6UOGWq1dC2eR8qeUAAAX"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:32.894Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:26:32.969Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:26:33.012Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket qhsTbe-fEUMftZTqAAAZ"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:39.430Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:41.093Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:26:41.109Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:27:26.951Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:27:27.009Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:27:27.052Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket HeEg46KB5at5FEtOAAAb"
+  },
+  {
+    "timestamp": "2026-06-20T19:28:58.074Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:30:50.017Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:30:50.091Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:30:50.157Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket RBpMV4QDffkxD_wGAAAd"
+  },
+  {
+    "timestamp": "2026-06-20T19:31:26.667Z",
+    "type": "CHAT_CLEARED",
+    "username": "admin",
+    "department": "ASRS",
+    "details": "cleared by admin"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:06.795Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket mhBbphQgzIhX9PNoAAAB"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:09.675Z",
+    "type": "CONNECT",
+    "username": "admin",
+    "department": "ASRS",
+    "details": "socket ka5psUkLljTl4uXGAAAD"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:18.800Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket 5WM_jkDVYWyhzq6MAAAF"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:22.668Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to admin"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:25.693Z",
+    "type": "CALL_REJECT",
+    "username": "admin",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:25.717Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:28.118Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:29.783Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:29.793Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:33.055Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:33.130Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:33.180Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket lMTvcKaeXJoR9ulkAAAH"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:35.531Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:35.598Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:35.645Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket WeLcyTbdTmD4zH66AAAJ"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:37.183Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:37.244Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:37.300Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket Znzp8lb80mq2k-J2AAAL"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:38.584Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:40.025Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:40.035Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:49.104Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:49.164Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:35:49.221Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket 97JkyFPv0QXk7XC7AAAN"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:50.977Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:56.001Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:56.014Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:35:57.782Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:01.324Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:01.333Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:06.227Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:07.877Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:07.889Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:12.708Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:14.194Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:14.203Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:25.417Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:25.470Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:25.517Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket myzEX6dwTR3kcKPLAAAP"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:39.729Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:39.781Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:39.815Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket zjmwkSXQxrDELfMwAAAR"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:41.047Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:41.082Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:36:41.121Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket eqoRrsT3STvXcq7uAAAT"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:49.078Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:55.768Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:36:55.780Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:37:17.367Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:37:54.686Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:37:54.778Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket BZD0qdMwVs2G2O8UAAAV"
+  },
+  {
+    "timestamp": "2026-06-20T19:38:17.788Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:38:19.363Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:38:19.374Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:38:42.269Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:38:42.411Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:38:42.482Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket CJl3NaqJO6hXiGoPAAAX"
+  },
+  {
+    "timestamp": "2026-06-20T19:38:47.399Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:38:55.867Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:38:55.963Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket uGaFyaRrfQ1ph02HAAAZ"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:01.158Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:04.008Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:04.016Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "video"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:12.129Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:39:12.310Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:39:12.461Z",
+    "type": "CONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "socket a_mGEU97HGtk9CL5AAAb"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:16.044Z",
+    "type": "CALL_USER",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "to Test1"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:19.879Z",
+    "type": "CALL_REJECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "to Test2"
+  },
+  {
+    "timestamp": "2026-06-20T19:39:19.890Z",
+    "type": "TRANSMIT_STOP",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": "voice"
+  },
+  {
+    "timestamp": "2026-06-20T19:41:12.402Z",
+    "type": "DISCONNECT",
+    "username": "Test2",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:42:43.362Z",
+    "type": "DISCONNECT",
+    "username": "admin",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:45:18.576Z",
+    "type": "DISCONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:46:16.584Z",
+    "type": "AUTO_LOGIN",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-20T19:46:16.868Z",
+    "type": "CONNECT",
+    "username": "Test1",
+    "department": "ASRS",
+    "details": "socket QPUG6bx0fCe0s9LiAAAd"
+  }
+]

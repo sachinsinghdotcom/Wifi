@@ -1,0 +1,93 @@
+[
+  {
+    "timestamp": "2026-06-21T09:40:12.703Z",
+    "type": "USER_CREATED",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T09:40:12.704Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T09:40:12.858Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": "socket l7F9XepTGSmY7r26AAAB"
+  },
+  {
+    "timestamp": "2026-06-21T09:47:28.941Z",
+    "type": "LOGIN_SUCCESS",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T09:47:29.097Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": "socket apdcK-iGMTp8gg5kAAAB"
+  },
+  {
+    "timestamp": "2026-06-21T09:47:37.868Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "Dispatch",
+    "details": "socket apdcK-iGMTp8gg5kAAAB"
+  },
+  {
+    "timestamp": "2026-06-21T09:47:39.331Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": "socket apdcK-iGMTp8gg5kAAAB"
+  },
+  {
+    "timestamp": "2026-06-21T09:48:00.162Z",
+    "type": "DISCONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T09:48:00.256Z",
+    "type": "AUTO_LOGIN",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T09:48:00.438Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": "socket rz1acBGu-LxXTJdcAAAD"
+  },
+  {
+    "timestamp": "2026-06-21T09:52:48.113Z",
+    "type": "DISCONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  },
+  {
+    "timestamp": "2026-06-21T10:05:22.954Z",
+    "type": "CONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": "socket rpZ74mpRzpAwuYaNAAAF"
+  },
+  {
+    "timestamp": "2026-06-21T10:07:02.082Z",
+    "type": "DISCONNECT",
+    "username": "123",
+    "department": "ASRS",
+    "details": ""
+  }
+]

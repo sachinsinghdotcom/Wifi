@@ -1,0 +1,19 @@
+0 verbose cli /data/data/com.termux/files/usr/bin/node /data/data/com.termux/files/usr/bin/npm
+1 info using npm@11.17.0
+2 info using node@v24.17.0
+3 silly config load:file:/data/data/com.termux/files/usr/lib/node_modules/npm/npmrc
+4 silly config load:file:/storage/emulated/0/Download/enderperl-apk-project/enderperl-apk/.npmrc
+5 silly config load:file:/data/data/com.termux/files/home/.npmrc
+6 silly config load:file:/data/data/com.termux/files/usr/etc/npmrc
+7 verbose title npm run gen-cert
+8 verbose argv "run" "gen-cert"
+9 verbose logfile logs-max:10 dir:/data/data/com.termux/files/home/.npm/_logs/2026-06-21T11_50_21_246Z-
+10 verbose logfile /data/data/com.termux/files/home/.npm/_logs/2026-06-21T11_50_21_246Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 verbose cwd /storage/emulated/0/Download/enderperl-apk-project/enderperl-apk
+14 verbose os Linux 6.6.82-android15-8-o-g3b30dff93dd7-4k
+15 verbose node v24.17.0
+16 verbose npm  v11.17.0
+17 verbose exit 1
+18 verbose code 1

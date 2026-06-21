@@ -1,0 +1,10 @@
+{
+  "admin": {
+    "hash": "f50d99b784d6fb306d68e9f1d24c36e08580f56908155179f82a9892418be0063069d97a5755ffd14c0999b3fb114d974623e5ab1b8443aa408e43c34e274085",
+    "salt": "5f201688b1ee947fa283557cd7670e16",
+    "displayName": "admin",
+    "isAdmin": true,
+    "blocked": false,
+    "createdAt": 1782042716300
+  }
+}

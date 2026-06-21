@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enderperl</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg:#0a0c10; --surface:#111318; --surface2:#181c24; --border:#252a35;
+    --accent:#5b8fff; --accent2:#a78bfa; --green:#34d399; --red:#f87171;
+    --yellow:#fbbf24; --text:#e8ecf4; --muted:#6b7280; --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Space Grotesk',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+
+  /* ── WIFI GATE ── */
+  #wifi-gate{display:none;position:fixed;inset:0;background:var(--bg);z-index:9999;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+  #wifi-gate .wifi-icon{font-size:64px;filter:grayscale(1) opacity(0.4);animation:pulse 2s ease-in-out infinite;}
+  #wifi-gate h2{font-size:22px;color:var(--muted);letter-spacing:.5px;}
+  #wifi-gate p{font-size:13px;color:#3d4352;font-family:'JetBrains Mono',monospace;}
+  @keyframes pulse{0%,100%{opacity:.4}50%{opacity:.7}}
+
+  /* ── WS STATUS BAR ── */
+  #ws-bar{
+    position:fixed;top:0;left:0;right:0;z-index:8000;
+    padding:6px 16px;font-size:11px;font-family:'JetBrains Mono',monospace;
+    display:flex;align-items:center;gap:8px;
+    background:var(--surface);border-bottom:1px solid var(--border);
+    transition:all .3s;
+  }
+  #ws-dot{width:8px;height:8px;border-radius:50%;background:var(--yellow);flex-shrink:0;transition:background .3s;}
+  #ws-dot.connected{background:var(--green);}
+  #ws-dot.error{background:var(--red);}
+  #ws-label{color:var(--muted);}
+
+  /* ── SCREENS ── */
+  .screen{display:none;min-height:100vh;}
+  .screen.active{display:flex;flex-direction:column;}
+  #login-screen{align-items:center;justify-content:center;padding:24px;padding-top:48px;position:relative;}
+
+  /* LOGIN BG */
+  .login-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 20%,rgba(91,143,255,.08) 0%,transparent 60%),radial-gradient(ellipse at 80% 80%,rgba(167,139,250,.06) 0%,transparent 55%);pointer-events:none;}
+
+  .login-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:36px 32px;width:100%;max-width:420px;position:relative;z-index:1;}
+  .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;}
+  .logo-mark{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;}
+  .logo-text{font-size:22px;font-weight:700;letter-spacing:-.5px;}
+  .logo-text span{color:var(--accent);}
+  .conn-badge{margin-left:auto;font-size:10px;padding:3px 10px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-weight:600;}
+  .conn-badge.ok{background:rgba(52,211,153,.15);color:var(--green);}
+  .conn-badge.fail{background:rgba(248,113,113,.15);color:var(--red);}
+  .conn-badge.wait{background:rgba(251,191,36,.1);color:var(--yellow);}
+
+  .icon-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:6px;}
+  .icon-opt{aspect-ratio:1;background:var(--surface2);border:2px solid transparent;border-radius:10px;cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+  .icon-opt:hover{border-color:var(--border);}
+  .icon-opt.selected{border-color:var(--accent);background:rgba(91,143,255,.12);}
+
+  .field-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;margin-top:16px;}
+  .field{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:14px;font-family:'Space Grotesk',sans-serif;color:var(--text);outline:none;transition:border-color .15s;}
+  .field:focus{border-color:var(--accent);}
+  .field option{background:var(--surface2);}
+
+  .btn{width:100%;padding:12px;border-radius:var(--radius);font-size:14px;font-weight:600;font-family:'Space Grotesk',sans-serif;cursor:pointer;border:none;transition:all .15s;margin-top:20px;}
+  .btn-primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+  .btn-primary:hover{opacity:.9;transform:translateY(-1px);}
+  .btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+
+  .login-footer{margin-top:14px;font-size:11px;color:var(--muted);text-align:center;font-family:'JetBrains Mono',monospace;}
+
+  /* ── MAIN ── */
+  #main-screen{flex-direction:row;height:100vh;padding-top:32px;}
+
+  .sidebar{width:240px;min-width:240px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;height:100%;}
+  .sidebar-header{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+  .server-tag{background:rgba(91,143,255,.15);color:var(--accent);font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;font-family:'JetBrains Mono',monospace;letter-spacing:.5px;text-transform:uppercase;}
+  .sidebar-server-name{font-size:14px;font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+
+  .channels-label,.members-label{padding:12px 16px 4px;font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px;}
+  .members-label{border-top:1px solid var(--border);}
+
+  .channel-item{padding:7px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;transition:all .12s;}
+  .channel-item:hover{background:var(--surface2);color:var(--text);}
+  .channel-item.active{background:rgba(91,143,255,.15);color:var(--accent);}
+  .ch-hash{font-family:'JetBrains Mono',monospace;font-size:14px;}
+
+  .members-section{margin-top:auto;max-height:40vh;overflow-y:auto;}
+  .members-section::-webkit-scrollbar{width:3px;}
+  .members-section::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+  .member-item{padding:5px 12px;margin:1px 6px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .12s;}
+  .member-item:hover{background:var(--surface2);}
+  .member-avatar{width:26px;height:26px;border-radius:50%;background:var(--surface2);border:2px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+  .member-info{flex:1;min-width:0;}
+  .member-name{font-size:12px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .member-role{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  .role-shift{color:var(--accent);}
+  .role-techiee{color:var(--accent2);}
+  .online-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;}
+
+  .me-strip{padding:10px 12px;border-top:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+  .me-avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:15px;}
+  .me-name{font-size:13px;font-weight:600;flex:1;}
+  .logout-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:4px;border-radius:6px;transition:color .12s;}
+  .logout-btn:hover{color:var(--red);}
+
+  /* CHAT */
+  .chat-area{flex:1;display:flex;flex-direction:column;height:100%;background:var(--bg);}
+  .chat-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;background:var(--surface);}
+  .chat-title{font-size:15px;font-weight:600;flex:1;}
+  .chat-subtitle{font-size:12px;color:var(--muted);}
+  .header-actions{display:flex;gap:8px;}
+  .icon-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .12s;}
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .icon-btn.active{background:rgba(91,143,255,.15);border-color:var(--accent);color:var(--accent);}
+
+  .messages{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:6px;scroll-behavior:smooth;}
+  .messages::-webkit-scrollbar{width:4px;}
+  .messages::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+  .msg{display:flex;gap:10px;padding:6px 10px;border-radius:10px;transition:background .1s;}
+  .msg:hover{background:var(--surface2);}
+  .msg.private{background:rgba(167,139,250,.06);border-left:2px solid var(--accent2);padding-left:12px;}
+  .msg.broadcast{background:rgba(91,143,255,.06);border-left:2px solid var(--accent);padding-left:12px;}
+  .msg.system{justify-content:center;font-size:11px;color:var(--muted);font-family:'JetBrains Mono',monospace;padding:4px;background:none;}
+  .msg-avatar{width:30px;height:30px;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px;}
+  .msg-body{flex:1;min-width:0;}
+  .msg-meta{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;}
+  .msg-author{font-size:13px;font-weight:600;}
+  .msg-time{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+  .msg-tag{font-size:9px;padding:1px 6px;border-radius:20px;font-weight:700;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.5px;}
+  .tag-broadcast{background:rgba(91,143,255,.2);color:var(--accent);}
+  .tag-private{background:rgba(167,139,250,.2);color:var(--accent2);}
+  .msg-text{font-size:13px;line-height:1.5;word-break:break-word;}
+
+  /* INPUT */
+  .input-area{padding:12px 20px 16px;border-top:1px solid var(--border);background:var(--surface);}
+  .broadcast-target{display:none;align-items:center;gap:8px;margin-bottom:8px;padding:6px 12px;background:var(--surface2);border-radius:8px;font-size:12px;}
+  .broadcast-target.show{display:flex;}
+  .broadcast-target span{flex:1;}
+  .clear-target{background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px;}
+  .clear-target:hover{color:var(--red);}
+  .input-row{display:flex;gap:8px;align-items:flex-end;}
+  .msg-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;font-size:13px;font-family:'Space Grotesk',sans-serif;color:var(--text);outline:none;resize:none;min-height:40px;max-height:120px;transition:border-color .15s;}
+  .msg-input:focus{border-color:var(--accent);}
+  .send-btn{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;width:40px;height:40px;cursor:pointer;color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;transition:opacity .12s;flex-shrink:0;}
+  .send-btn:hover{opacity:.85;}
+  .broadcast-btns{display:none;gap:6px;margin-top:10px;}
+  .broadcast-btns.show{display:flex;}
+  .bcast-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;padding:5px 12px;border-radius:8px;font-size:11px;font-weight:600;font-family:'Space Grotesk',sans-serif;transition:all .12s;text-transform:uppercase;letter-spacing:.8px;}
+  .bcast-btn:hover{border-color:var(--accent);color:var(--accent);}
+  .bcast-btn.pub:hover{border-color:var(--green);color:var(--green);}
+
+  /* VIDEO */
+  #stream-panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+  #stream-panel.show{display:flex;}
+  #localVideo{width:min(640px,90vw);border-radius:16px;background:#000;border:2px solid var(--accent);}
+  .stream-controls{display:flex;gap:10px;}
+  .stream-btn{padding:10px 20px;border-radius:10px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:'Space Grotesk',sans-serif;}
+  .stream-btn.stop{background:var(--red);color:#fff;}
+  .stream-label{position:absolute;top:20px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;animation:livepulse 1.5s ease-in-out infinite;}
+  @keyframes livepulse{0%,100%{opacity:1}50%{opacity:.6}}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:#fff;}
+
+  /* PRIVATE MODAL */
+  #private-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:2000;align-items:center;justify-content:center;}
+  #private-modal.show{display:flex;}
+  .modal-box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;width:320px;max-height:70vh;overflow-y:auto;}
+  .modal-title{font-size:15px;font-weight:700;margin-bottom:16px;}
+  .modal-member{padding:8px 10px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background .1s;}
+  .modal-member:hover{background:var(--surface2);}
+  .modal-cancel{margin-top:12px;width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;padding:8px;border-radius:8px;font-size:13px;font-family:'Space Grotesk',sans-serif;}
+
+  /* TOAST */
+  #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);padding:10px 20px;border-radius:20px;font-size:13px;font-weight:500;transition:transform .25s ease;z-index:9000;white-space:nowrap;}
+  #toast.show{transform:translateX(-50%) translateY(0);}
+
+  /* RECONNECT BANNER */
+  #reconnect-banner{display:none;position:fixed;bottom:70px;left:50%;transform:translateX(-50%);background:rgba(248,113,113,.15);border:1px solid var(--red);color:var(--red);padding:8px 20px;border-radius:20px;font-size:12px;font-family:'JetBrains Mono',monospace;z-index:8500;align-items:center;gap:8px;}
+  #reconnect-banner.show{display:flex;}
+  #reconnect-banner button{background:var(--red);color:#fff;border:none;border-radius:6px;padding:2px 10px;cursor:pointer;font-size:11px;}
+</style>
+</head>
+<body>
+
+<!-- WiFi Gate -->
+<div id="wifi-gate">
+  <div class="wifi-icon">📡</div>
+  <h2>Out of home network</h2>
+  <p>enderperl requires a local wifi connection</p>
+</div>
+
+<!-- WS Status Bar -->
+<div id="ws-bar">
+  <div id="ws-dot"></div>
+  <span id="ws-label">Connecting to server...</span>
+</div>
+
+<!-- Login Screen -->
+<div class="screen active" id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="logo-mark">🔮</div>
+      <div class="logo-text">Ender<span>perl</span></div>
+      <div class="conn-badge wait" id="conn-badge">connecting</div>
+    </div>
+
+    <div class="field-label">Choose your icon</div>
+    <div class="icon-grid" id="icon-grid"></div>
+
+    <div class="field-label">Your name</div>
+    <input class="field" id="inp-name" type="text" placeholder="Enter your name" maxlength="24">
+
+    <div class="field-label">Password</div>
+    <input class="field" id="inp-pass" type="password" placeholder="Enter a password">
+
+    <div class="field-label">Choose server</div>
+    <select class="field" id="inp-server">
+      <option value="">Select a server...</option>
+      <option value="Home Hub">🏠 Home Hub</option>
+      <option value="Office Node">🏢 Office Node</option>
+      <option value="Lab Station">🔬 Lab Station</option>
+      <option value="Game Lobby">🎮 Game Lobby</option>
+    </select>
+
+    <div class="field-label">Server passkey</div>
+    <input class="field" id="inp-passkey" type="password" placeholder="Enter server passkey">
+
+    <button class="btn btn-primary" id="login-btn">Join Network →</button>
+    <div class="login-footer">wifi-only · local server · device memory enabled</div>
+  </div>
+</div>
+
+<!-- Main Screen -->
+<div class="screen" id="main-screen">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span class="server-tag">LAN</span>
+      <span class="sidebar-server-name" id="server-display">Home Hub</span>
+    </div>
+    <div class="channels-label">Channels</div>
+    <div class="channel-item active" data-ch="general"><span class="ch-hash">#</span> general</div>
+    <div class="channel-item" data-ch="broadcast"><span class="ch-hash">#</span> broadcast</div>
+    <div class="channel-item" data-ch="techiee"><span class="ch-hash">#</span> techiee</div>
+
+    <div class="members-section">
+      <div class="members-label">Online — <span id="online-count">0</span></div>
+      <div id="member-list"></div>
+    </div>
+
+    <div class="me-strip">
+      <div class="me-avatar" id="me-avatar">🦊</div>
+      <div style="flex:1;min-width:0">
+        <div class="me-name" id="me-name-display">You</div>
+        <div style="font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace" id="me-role-display">member</div>
+      </div>
+      <button class="logout-btn" id="logout-btn" title="Leave network">⬡</button>
+    </div>
+  </div>
+
+  <div class="chat-area">
+    <div class="chat-header">
+      <div>
+        <div class="chat-title" id="chat-title"># general</div>
+        <div class="chat-subtitle" id="chat-subtitle">Local network channel</div>
+      </div>
+      <div class="header-actions">
+        <button class="icon-btn" id="stream-btn" title="Live video">📹</button>
+        <button class="icon-btn" id="info-btn" title="Network info">ℹ️</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="input-area">
+      <div class="broadcast-target" id="broadcast-target">
+        <span id="target-label">Broadcasting to: everyone</span>
+        <button class="clear-target" id="clear-target">✕</button>
+      </div>
+      <div class="input-row">
+        <textarea class="msg-input" id="msg-input" placeholder="Message #general..." rows="1"></textarea>
+        <button class="send-btn" id="send-btn">➤</button>
+      </div>
+      <div class="broadcast-btns" id="broadcast-btns">
+        <button class="bcast-btn pub" id="bcast-public">📢 Public broadcast</button>
+        <button class="bcast-btn" id="bcast-private">🔒 Private broadcast</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stream Panel -->
+<div id="stream-panel">
+  <div class="stream-label"><div class="live-dot"></div> LIVE</div>
+  <video id="localVideo" autoplay muted playsinline></video>
+  <div class="stream-controls">
+    <button class="stream-btn stop" id="stop-stream-btn">⏹ Stop stream</button>
+  </div>
+</div>
+
+<!-- Private Modal -->
+<div id="private-modal">
+  <div class="modal-box">
+    <div class="modal-title">Send private to...</div>
+    <div id="modal-member-list"></div>
+    <button class="modal-cancel" id="modal-cancel">Cancel</button>
+  </div>
+</div>
+
+<!-- Reconnect Banner -->
+<div id="reconnect-banner">
+  <span>⚠ Lost connection to server</span>
+  <button onclick="reconnectWS()">Retry</button>
+</div>
+
+<!-- Toast -->
+<div id="toast"></div>
+
+<script>
+// ════════════════════════════════════════════
+//   ENDERPERL CLIENT  v1.0
+//   Connects to local WebSocket server
+// ════════════════════════════════════════════
+
+const ICONS = ['🦊','🐺','🐧','🦁','🐸','🎭','🧢','🎩','🌀','🔥','💎','🌙','🧿','⚡','🎯','🦋','🐙','🌊','🍀','🎲','🤖','🦄','🎸','🪐'];
+const SESSION_KEY = 'enderperl_session_v2';
+const DEVICE_KEY  = 'enderperl_device_id';
+
+// ── DEVICE ID (persistent) ──
+function getDeviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = 'dev_' + Math.random().toString(36).slice(2,10) + Date.now().toString(36);
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+const DEVICE_ID = getDeviceId();
+
+// ── STATE ──
+let state = {
+  user: null,
+  ws: null,
+  wsReady: false,
+  channel: 'general',
+  members: [],
+  broadcastMode: null,
+  privateTarget: null,
+  streamRef: null,
+  reconnectTimer: null,
+  reconnectAttempts: 0,
+};
+
+// ── SERVER URL (auto-detect) ──
+function getServerURL() {
+  const host = window.location.hostname;
+  const port = window.location.port || (window.location.protocol === 'https:' ? 443 : 80);
+  const proto = window.location.protocol === 'https:' ? 'wss' : 'ws';
+  return `${proto}://${host}:${port}`;
+}
+function getHttpBase() {
+  return window.location.origin;
+}
+
+// ── WEBSOCKET ──────────────────────────────────
+function connectWS() {
+  setWSStatus('connecting');
+  try {
+    state.ws = new WebSocket(getServerURL());
+  } catch(e) {
+    setWSStatus('error');
+    scheduleReconnect();
+    return;
+  }
+
+  state.ws.onopen = () => {
+    setWSStatus('connected');
+    state.wsReady = true;
+    state.reconnectAttempts = 0;
+    document.getElementById('reconnect-banner').classList.remove('show');
+    // If already logged in, rejoin
+    if (state.user) {
+      wsSend({ type:'join', ...state.user, deviceId: DEVICE_ID, channel: state.channel });
+    }
+  };
+
+  state.ws.onmessage = (e) => {
+    let msg;
+    try { msg = JSON.parse(e.data); } catch(err){ return; }
+    handleWSMessage(msg);
+  };
+
+  state.ws.onclose = () => {
+    state.wsReady = false;
+    setWSStatus('error');
+    if (state.user) {
+      document.getElementById('reconnect-banner').classList.add('show');
+    }
+    scheduleReconnect();
+  };
+
+  state.ws.onerror = () => {
+    state.wsReady = false;
+    setWSStatus('error');
+  };
+}
+
+function wsSend(data) {
+  if (state.ws && state.ws.readyState === WebSocket.OPEN) {
+    state.ws.send(JSON.stringify(data));
+    return true;
+  }
+  return false;
+}
+
+function scheduleReconnect() {
+  clearTimeout(state.reconnectTimer);
+  const delay = Math.min(3000 * (state.reconnectAttempts + 1), 15000);
+  state.reconnectAttempts++;
+  state.reconnectTimer = setTimeout(connectWS, delay);
+}
+
+window.reconnectWS = function() {
+  clearTimeout(state.reconnectTimer);
+  connectWS();
+};
+
+function setWSStatus(status) {
+  const dot   = document.getElementById('ws-dot');
+  const label = document.getElementById('ws-label');
+  const badge = document.getElementById('conn-badge');
+  dot.className = status === 'connected' ? 'connected' : status === 'error' ? 'error' : '';
+  label.textContent = status === 'connected'
+    ? `Connected · ${getServerURL()}`
+    : status === 'error'
+    ? `Server unreachable · retrying...`
+    : `Connecting to ${getServerURL()}...`;
+  if (badge) {
+    badge.className = 'conn-badge ' + (status === 'connected' ? 'ok' : status === 'error' ? 'fail' : 'wait');
+    badge.textContent = status === 'connected' ? 'server ok' : status === 'error' ? 'no server' : 'connecting';
+  }
+}
+
+// Handle incoming WS messages
+function handleWSMessage(msg) {
+  switch(msg.type) {
+    case 'joined':
+      updateMemberList(msg.members || []);
+      break;
+    case 'member_list':
+      updateMemberList(msg.members || []);
+      break;
+    case 'member_joined':
+      addSystemMsg(`${msg.icon || ''} ${msg.name} joined`);
+      break;
+    case 'member_left':
+      addSystemMsg(`${msg.name} left the network`);
+      break;
+    case 'message':
+      receiveMessage(msg);
+      break;
+    case 'stream_started':
+      addSystemMsg(`📹 ${msg.icon || ''} ${msg.by} started a live stream`);
+      break;
+    case 'stream_stopped':
+      addSystemMsg(`⏹ ${msg.by} ended the live stream`);
+      break;
+  }
+}
+
+// Start connection immediately
+connectWS();
+
+// ── WIFI CHECK ──
+function checkWifi() {
+  const online = navigator.onLine;
+  document.getElementById('wifi-gate').style.display = online ? 'none' : 'flex';
+  return online;
+}
+window.addEventListener('online',  () => { checkWifi(); toast('Back on network ✓','var(--green)'); });
+window.addEventListener('offline', () => { document.getElementById('wifi-gate').style.display='flex'; toast('Out of home network','var(--red)'); });
+checkWifi();
+
+// ── ICON GRID ──
+let selectedIcon = '🦊';
+const iconGrid = document.getElementById('icon-grid');
+ICONS.forEach(icon => {
+  const el = document.createElement('div');
+  el.className = 'icon-opt' + (icon === selectedIcon ? ' selected' : '');
+  el.textContent = icon;
+  el.onclick = () => {
+    document.querySelectorAll('.icon-opt').forEach(e=>e.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedIcon = icon;
+  };
+  iconGrid.appendChild(el);
+});
+
+// ── AUTO LOGIN (device memory via server) ──
+(async function tryAutoLogin() {
+  const saved = localStorage.getItem(SESSION_KEY);
+  if (!saved) return;
+  try {
+    const user = JSON.parse(saved);
+    // Verify device with server
+    const r = await fetch(`${getHttpBase()}/api/device/${DEVICE_ID}`);
+    const d = await r.json();
+    if (d.found) {
+      state.user = d.user;
+      localStorage.setItem(SESSION_KEY, JSON.stringify(d.user));
+      enterApp();
+    } else {
+      localStorage.removeItem(SESSION_KEY);
+    }
+  } catch(e) {
+    // Server not reachable yet — use local cache anyway
+    try {
+      state.user = JSON.parse(saved);
+      enterApp();
+    } catch(e2) {}
+  }
+})();
+
+// ── LOGIN ──
+document.getElementById('login-btn').addEventListener('click', doLogin);
+document.getElementById('inp-passkey').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
+
+async function doLogin() {
+  if (!checkWifi()) { toast('No network connection','var(--red)'); return; }
+  const name    = document.getElementById('inp-name').value.trim();
+  const pass    = document.getElementById('inp-pass').value;
+  const server  = document.getElementById('inp-server').value;
+  const passkey = document.getElementById('inp-passkey').value;
+
+  if (!name)    { toast('Enter your name'); return; }
+  if (!pass)    { toast('Enter a password'); return; }
+  if (!server)  { toast('Choose a server'); return; }
+  if (!passkey) { toast('Enter server passkey'); return; }
+
+  // Determine role from name
+  const nl = name.toLowerCase();
+  let role = 'member';
+  if (nl.includes('shift') || nl.includes('_ic')) role = 'shift_ic';
+  else if (nl.includes('tech')) role = 'techiee';
+
+  const loginBtn = document.getElementById('login-btn');
+  loginBtn.disabled = true;
+  loginBtn.textContent = 'Joining...';
+
+  try {
+    const r = await fetch(`${getHttpBase()}/api/auth`, {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({ name, pass, server, passkey, deviceId: DEVICE_ID, icon: selectedIcon, role }),
+    });
+    const data = await r.json();
+    if (!data.ok) {
+      toast(data.error || 'Auth failed','var(--red)');
+      loginBtn.disabled = false;
+      loginBtn.textContent = 'Join Network →';
+      return;
+    }
+    state.user = { name, icon: selectedIcon, server, role };
+    localStorage.setItem(SESSION_KEY, JSON.stringify(state.user));
+    enterApp();
+  } catch(e) {
+    toast('Cannot reach server — is it running?','var(--red)');
+    loginBtn.disabled = false;
+    loginBtn.textContent = 'Join Network →';
+  }
+}
+
+// ── ENTER APP ──
+function enterApp() {
+  const u = state.user;
+  document.getElementById('login-screen').classList.remove('active');
+  document.getElementById('main-screen').classList.add('active');
+
+  document.getElementById('server-display').textContent = u.server;
+  document.getElementById('me-avatar').textContent = u.icon;
+  document.getElementById('me-name-display').textContent = u.name;
+  document.getElementById('me-role-display').textContent = u.role.replace('_',' ');
+
+  // Join via WS
+  wsSend({ type:'join', name:u.name, icon:u.icon, role:u.role, server:u.server, deviceId:DEVICE_ID, channel:state.channel });
+
+  addSystemMsg(`Joined ${u.server} as ${u.name} ${u.icon}`);
+  if (u.role === 'shift_ic') addSystemMsg('Broadcast privileges active (shift_ic)');
+  if (u.role === 'techiee')  addSystemMsg('Private messaging active (techiee)');
+
+  setChannel('general');
+
+  // Reset login btn
+  const lb = document.getElementById('login-btn');
+  lb.disabled = false;
+  lb.textContent = 'Join Network →';
+}
+
+// ── MEMBERS UPDATE ──
+function updateMemberList(serverMembers) {
+  // Merge server list, mark self
+  state.members = serverMembers.map(m => ({
+    ...m,
+    isMe: m.name === state.user?.name,
+  }));
+  renderMembers();
+}
+
+function renderMembers() {
+  const list = document.getElementById('member-list');
+  list.innerHTML = '';
+  document.getElementById('online-count').textContent = state.members.length;
+  state.members.forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'member-item';
+    el.innerHTML = `
+      <div class="member-avatar">${m.icon}</div>
+      <div class="member-info">
+        <div class="member-name">${escHtml(m.name)}${m.isMe?' <span style="color:var(--muted);font-size:10px">(you)</span>':''}</div>
+        <div class="member-role ${m.role==='shift_ic'?'role-shift':m.role==='techiee'?'role-techiee':''}">${m.role.replace('_',' ')}</div>
+      </div>
+      <div class="online-dot"></div>
+    `;
+    if (!m.isMe && canPrivate()) {
+      el.onclick = () => startPrivateWith(m);
+      el.title = `Private → ${m.name}`;
+      el.style.cursor = 'pointer';
+    }
+    list.appendChild(el);
+  });
+}
+
+// ── CHANNELS ──
+document.querySelectorAll('.channel-item').forEach(el => {
+  el.addEventListener('click', () => setChannel(el.dataset.ch));
+});
+
+function setChannel(ch) {
+  state.channel = ch;
+  document.querySelectorAll('.channel-item').forEach(e=>e.classList.remove('active'));
+  document.querySelector(`[data-ch="${ch}"]`).classList.add('active');
+  document.getElementById('chat-title').textContent = `# ${ch}`;
+  document.getElementById('msg-input').placeholder = `Message #${ch}...`;
+  document.getElementById('chat-subtitle').textContent =
+    ch==='broadcast' ? 'Public announcements channel' :
+    ch==='techiee'   ? 'Tech crew private channel' : 'General discussion';
+  wsSend({ type:'channel', channel:ch });
+  renderBroadcastUI();
+}
+
+// ── ROLES ──
+function canBroadcast() { return state.user?.role === 'shift_ic'; }
+function canPrivate()   { return state.user?.role === 'shift_ic' || state.user?.role === 'techiee'; }
+
+// ── BROADCAST UI ──
+function renderBroadcastUI() {
+  const btns = document.getElementById('broadcast-btns');
+  const pubBtn = document.getElementById('bcast-public');
+  const privBtn = document.getElementById('bcast-private');
+  const isBcastCh = state.channel === 'broadcast';
+
+  if (canBroadcast() && isBcastCh) {
+    btns.classList.add('show');
+    pubBtn.style.display = '';
+    privBtn.style.display = '';
+  } else if (canPrivate()) {
+    btns.classList.add('show');
+    pubBtn.style.display = 'none';
+    privBtn.style.display = '';
+  } else {
+    btns.classList.remove('show');
+  }
+}
+
+document.getElementById('bcast-public').addEventListener('click', () => {
+  state.broadcastMode = 'broadcast';
+  state.privateTarget = null;
+  showTarget('📢 Public broadcast — visible to all members');
+});
+document.getElementById('bcast-private').addEventListener('click', openPrivateModal);
+document.getElementById('clear-target').addEventListener('click', clearBroadcast);
+
+function clearBroadcast() {
+  state.broadcastMode = null;
+  state.privateTarget = null;
+  document.getElementById('broadcast-target').classList.remove('show');
+}
+
+function showTarget(label) {
+  document.getElementById('target-label').textContent = label;
+  document.getElementById('broadcast-target').classList.add('show');
+}
+
+// ── PRIVATE MODAL ──
+function openPrivateModal() {
+  const list = document.getElementById('modal-member-list');
+  list.innerHTML = '';
+  const others = state.members.filter(m=>!m.isMe);
+  if (!others.length) {
+    list.innerHTML = '<p style="color:var(--muted);font-size:13px;padding:8px 0">No other members online</p>';
+  }
+  others.forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'modal-member';
+    el.innerHTML = `<span>${m.icon}</span><span style="font-size:13px;font-weight:500">${escHtml(m.name)}</span><span style="font-size:10px;color:var(--muted);margin-left:auto">${m.role.replace('_',' ')}</span>`;
+    el.onclick = () => {
+      state.broadcastMode = 'private';
+      state.privateTarget = m;
+      showTarget(`🔒 Private → ${m.name}`);
+      document.getElementById('private-modal').classList.remove('show');
+      document.getElementById('msg-input').focus();
+    };
+    list.appendChild(el);
+  });
+  document.getElementById('private-modal').classList.add('show');
+}
+
+function startPrivateWith(m) {
+  state.broadcastMode = 'private';
+  state.privateTarget = m;
+  showTarget(`🔒 Private → ${m.name}`);
+  document.getElementById('msg-input').focus();
+}
+
+document.getElementById('modal-cancel').addEventListener('click', () => {
+  document.getElementById('private-modal').classList.remove('show');
+});
+
+// ── SEND MESSAGE ──
+document.getElementById('send-btn').addEventListener('click', sendMessage);
+document.getElementById('msg-input').addEventListener('keydown', e => {
+  if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); }
+});
+
+function sendMessage() {
+  const input = document.getElementById('msg-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const msgType    = state.broadcastMode || 'public';
+  const targetName = state.privateTarget?.name || null;
+
+  // Optimistically render own message
+  renderMessage({
+    author: state.user.name,
+    icon:   state.user.icon,
+    role:   state.user.role,
+    text, msgType, targetName,
+    channel: state.channel,
+    time: new Date().toISOString(),
+    isOwn: true,
+  });
+
+  // Send to server
+  const sent = wsSend({
+    type: 'message',
+    text, msgType, targetName,
+    channel: state.channel,
+  });
+  if (!sent) toast('Not connected — message may not be delivered','var(--yellow)');
+
+  input.value = '';
+  input.style.height = '';
+}
+
+// ── RECEIVE MESSAGE ──
+function receiveMessage(msg) {
+  // Don't show own messages twice (we already rendered them)
+  if (msg.author === state.user?.name) return;
+  renderMessage(msg);
+}
+
+// ── RENDER MESSAGE ──
+function renderMessage(msg) {
+  // Only show messages for current channel (or private addressed to us)
+  const isPrivateToMe = msg.msgType === 'private' &&
+    (msg.targetName === state.user?.name || msg.author === state.user?.name);
+
+  if (msg.channel !== state.channel && !isPrivateToMe && msg.msgType !== 'broadcast') return;
+
+  const container = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'msg' +
+    (msg.msgType==='private'   ? ' private'   : '') +
+    (msg.msgType==='broadcast' ? ' broadcast' : '');
+
+  const tagHtml = msg.msgType === 'broadcast'
+    ? '<span class="msg-tag tag-broadcast">broadcast</span>'
+    : msg.msgType === 'private'
+    ? `<span class="msg-tag tag-private">private${msg.targetName?' → '+escHtml(msg.targetName):''}</span>`
+    : '';
+
+  const timeStr = msg.time
+    ? new Date(msg.time).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})
+    : '';
+
+  el.innerHTML = `
+    <div class="msg-avatar">${msg.icon || '👤'}</div>
+    <div class="msg-body">
+      <div class="msg-meta">
+        <span class="msg-author">${escHtml(msg.author)}</span>
+        ${tagHtml}
+        <span class="msg-time">${timeStr}</span>
+      </div>
+      <div class="msg-text">${escHtml(msg.text)}</div>
+    </div>
+  `;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+function addSystemMsg(text) {
+  const container = document.getElementById('messages');
+  const el = document.createElement('div');
+  el.className = 'msg system';
+  el.textContent = `— ${text} —`;
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+}
+
+// ── VIDEO STREAM ──
+document.getElementById('stream-btn').addEventListener('click', startStream);
+document.getElementById('stop-stream-btn').addEventListener('click', stopStream);
+
+async function startStream() {
+  if (!canBroadcast() && !canPrivate()) { toast('No stream permission','var(--red)'); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ video:{facingMode:'user'}, audio:false });
+    state.streamRef = stream;
+    document.getElementById('localVideo').srcObject = stream;
+    document.getElementById('stream-panel').classList.add('show');
+    document.getElementById('stream-btn').classList.add('active');
+    wsSend({ type:'stream_start' });
+    toast('Live stream started 📹','var(--green)');
+  } catch(e) {
+    toast('Camera access denied','var(--red)');
+  }
+}
+
+function stopStream() {
+  if (state.streamRef) { state.streamRef.getTracks().forEach(t=>t.stop()); state.streamRef=null; }
+  document.getElementById('stream-panel').classList.remove('show');
+  document.getElementById('stream-btn').classList.remove('active');
+  wsSend({ type:'stream_stop' });
+}
+
+// ── LOGOUT ──
+document.getElementById('logout-btn').addEventListener('click', () => {
+  if (state.streamRef) stopStream();
+  clearSession();
+  state.user = null;
+  state.members = [];
+  document.getElementById('main-screen').classList.remove('active');
+  document.getElementById('login-screen').classList.add('active');
+  document.getElementById('messages').innerHTML = '';
+  clearBroadcast();
+  document.getElementById('broadcast-btns').classList.remove('show');
+  toast('Left the network');
+});
+
+function clearSession() {
+  localStorage.removeItem(SESSION_KEY);
+}
+
+// ── INFO ──
+document.getElementById('info-btn').addEventListener('click', () => {
+  const u = state.user;
+  toast(`${u?.server} · ${u?.role.replace('_',' ')} · ${state.members.length} online`);
+});
+
+// ── TEXTAREA AUTO-RESIZE ──
+document.getElementById('msg-input').addEventListener('input', function() {
+  this.style.height='';
+  this.style.height = Math.min(this.scrollHeight,120)+'px';
+});
+
+// ── ESCAPE HTML ──
+function escHtml(s='') {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ── TOAST ──
+let toastTimer;
+function toast(msg, color='var(--text)') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.color = color;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>
